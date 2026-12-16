@@ -46,10 +46,14 @@ final class HarborKitTests: XCTestCase {
     }
 
     func testParsesProcArgsBuffer() {
+        // Built step by step: one long `+` chain is too slow for some compilers to type-check.
         var b: [UInt8] = [3, 0, 0, 0]
-        b += Array("/usr/bin/python3".utf8) + [0, 0, 0, 0]
-        b += Array("python3".utf8) + [0] + Array("-m".utf8) + [0] + Array("http.server".utf8) + [0]
-        b += Array("PATH=/usr/bin".utf8) + [0]
+        b.append(contentsOf: "/usr/bin/python3".utf8)
+        b.append(contentsOf: [0, 0, 0, 0])
+        for arg in ["python3", "-m", "http.server", "PATH=/usr/bin"] {
+            b.append(contentsOf: arg.utf8)
+            b.append(0)
+        }
         XCTAssertEqual(Command.parseProcArgs(b), ["python3", "-m", "http.server"])
         XCTAssertEqual(Command.parseProcArgs([1, 0]), [])
         XCTAssertEqual(Command.parseProcArgs([5, 0, 0, 0, 65, 0, 66]), ["B"], "truncated buffers don't crash")
