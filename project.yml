@@ -1,0 +1,40 @@
+name: Harbor
+options:
+  bundleIdPrefix: dev.portfolio
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  HarborKit:
+    path: HarborKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Harbor:
+    type: application
+    platform: macOS
+    sources: [Harbor]
+    dependencies:
+      - package: HarborKit
+    info:
+      path: Harbor/Info.plist
+      properties:
+        CFBundleDisplayName: Harbor
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.portfolio.harbor
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+schemes:
+  Harbor:
+    build:
+      targets:
+        Harbor: all
+    test:
+      targets:
+        - package: HarborKit/HarborKitTests
