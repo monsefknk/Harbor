@@ -40,8 +40,8 @@ or stop it.
 ## Install
 
 **Download:** get `Harbor.zip` from the [latest release](https://github.com/monsefknk/Harbor/releases/latest),
-unzip it and move **Harbor.app** to Applications. The first time, right-click it and choose
-**Open** (see Known limitations).
+unzip it and move **Harbor.app** to Applications. The app isn't notarized yet, so the first time macOS
+will block it: open **System Settings → Privacy & Security** and click **Open Anyway** (see Known limitations).
 
 **Homebrew:** a cask is on the roadmap.
 
@@ -104,7 +104,7 @@ open Harbor.xcodeproj
 ## Known limitations
 
 - **Not signed or notarized.** CI builds are ad-hoc signed, so Gatekeeper warns on first launch:
-  right-click → Open, or run `xattr -dr com.apple.quarantine /Applications/Harbor.app`.
+  use **Open Anyway** in System Settings → Privacy & Security, or run `xattr -dr com.apple.quarantine /Applications/Harbor.app`.
   Notarization needs a paid Apple Developer account.
 - Processes owned by other users (root daemons, other accounts) aren't visible, so their ports
   aren't listed.
